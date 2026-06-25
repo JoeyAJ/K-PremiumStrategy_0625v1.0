@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Premium Global AI Leadership Program | Interactive Strategy Report</title>
+  <style>
+    :root{
+      --bg0:#070b1f;
+      --bg1:#0d1635;
+      --bg2:#141b46;
+      --text:#f5f7ff;
+      --muted:#aeb9d8;
+      --soft:#dce4ff;
+      --line:rgba(255,255,255,.14);
+      --glass:rgba(255,255,255,.08);
+      --glass2:rgba(255,255,255,.12);
+      --blue:#56ccf2;
+      --violet:#a855f7;
+      --pink:#ec4899;
+      --green:#34d399;
+      --amber:#fbbf24;
+      --danger:#fb7185;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:28px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Noto Sans KR","Noto Sans SC","Microsoft YaHei","PingFang SC","Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(168,85,247,.34), transparent 30%),
+        radial-gradient(circle at 82% 18%, rgba(86,204,242,.28), transparent 26%),
+        radial-gradient(circle at 50% 92%, rgba(236,72,153,.18), transparent 34%),
+        linear-gradient(135deg,var(--bg0),var(--bg1) 46%, #090a1b);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+
+    body.readable-mode{
+      font-size:18px;
+      letter-spacing:-0.15px;
+    }
+    p, td, th, .card p, .subtitle, .section-title p, .solution-box p, .acc-body-inner, .channel-detail p{
+      font-size:1.08rem;
+      line-height:1.75;
+    }
+    .card h3{font-size:24px}
+    .section-title p{max-width:980px}
+    .btn{font-size:15px}
+    .tag{font-size:16px}
+
+    .noise{
+      pointer-events:none;
+      position:fixed;inset:0;
+      opacity:.055;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+      z-index:1;
+    }
+
+    .progress{
+      position:fixed;top:0;left:0;height:4px;width:0;
+      background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink));
+      z-index:1000;
+      box-shadow:0 0 20px rgba(86,204,242,.8);
+    }
+
+    header{
+      position:fixed;
+      top:16px;left:50%;transform:translateX(-50%);
+      width:min(1180px,calc(100% - 30px));
+      z-index:100;
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:12px 14px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(7,11,31,.58);
+      backdrop-filter:blur(22px);
+      box-shadow:0 10px 40px rgba(0,0,0,.25);
+    }
+
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .brand-mark{
+      width:34px;height:34px;border-radius:14px;
+      background:linear-gradient(135deg,var(--blue),var(--violet),var(--pink));
+      box-shadow:0 0 24px rgba(168,85,247,.45);
+      position:relative;
+    }
+    .brand-mark:after{
+      content:"";position:absolute;inset:9px;border:2px solid rgba(255,255,255,.75);border-radius:999px;
+    }
+
+    nav{
+      display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;
+      font-size:13px;
+    }
+    nav a{
+      color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:999px;
+      transition:.22s ease;
+    }
+    nav a:hover, nav a.active{color:var(--text);background:rgba(255,255,255,.11)}
+
+    .container{width:min(1180px,calc(100% - 36px));margin:0 auto;position:relative;z-index:2}
+    section{padding:92px 0}
+    .hero{
+      min-height:100vh;
+      display:grid;place-items:center;
+      padding-top:120px;padding-bottom:80px;
+      position:relative;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:28px;
+      align-items:center;
+      width:100%;
+    }
+
+    .eyebrow{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:8px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--soft);
+      background:rgba(255,255,255,.07);
+      font-size:13px;
+      margin-bottom:20px;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
+    h1{
+      font-size:clamp(42px,7vw,88px);
+      line-height:.96;
+      margin:0 0 22px;
+      letter-spacing:-3.5px;
+    }
+    .gradient-text{
+      background:linear-gradient(90deg,#fff,var(--blue),#d9b4ff,var(--pink));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .subtitle{
+      font-size:clamp(18px,2vw,25px);
+      color:var(--muted);
+      line-height:1.68;
+      max-width:760px;
+      margin:0 0 34px;
+    }
+
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.08);
+      color:var(--text);
+      border-radius:999px;
+      padding:13px 18px;
+      text-decoration:none;
+      cursor:pointer;
+      transition:.22s ease;
+      font-weight:700;
+      font-size:14px;
+    }
+    .btn.primary{
+      border:0;
+      background:linear-gradient(135deg,var(--blue),var(--violet));
+      box-shadow:0 14px 36px rgba(86,204,242,.16);
+    }
+    .btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
+
+    .glass{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.06));
+      backdrop-filter:blur(20px);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .hero-card{
+      padding:34px;
+      min-height:520px;
+      display:flex;flex-direction:column;justify-content:space-between;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";position:absolute;inset:-60px -80px auto auto;width:220px;height:220px;border-radius:50%;
+      background:radial-gradient(circle,rgba(86,204,242,.35),transparent 62%);
+    }
+    .orb{
+      width:100%;aspect-ratio:1/1;border-radius:42px;
+      background:
+        radial-gradient(circle at 35% 32%,rgba(86,204,242,.24),transparent 24%),
+        radial-gradient(circle at 65% 62%,rgba(236,72,153,.30),transparent 26%),
+        linear-gradient(135deg,rgba(86,204,242,.24),rgba(168,85,247,.20));
+      display:grid;place-items:center;
+      position:relative;overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:inset 0 0 70px rgba(255,255,255,.05), 0 10px 30px rgba(0,0,0,.12);
+    }
+    .orb svg{width:90%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.24));opacity:1}
+    .kpi-row{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:12px;
+      margin-top:18px;
+      width:100%;
+      min-width:0;
+    }
+    .kpi{
+      min-width:0;
+      padding:22px 14px;
+      border-radius:22px;
+      background:rgba(255,255,255,.07);
+      border:1px solid var(--line);
+      min-height:150px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      overflow:hidden;
+    }
+    .kpi strong{
+      display:block;
+      width:100%;
+      font-size:clamp(26px,2.2vw,31px);
+      line-height:1.05;
+      margin-bottom:16px;
+      letter-spacing:-.8px;
+      white-space:nowrap;
+    }
+    .kpi span{
+      width:100%;
+      color:var(--muted);
+      font-size:clamp(15px,1.35vw,18px);
+      line-height:1.42;
+      word-break:keep-all;
+      overflow-wrap:normal;
+    }
+
+    .section-title{max-width:850px;margin:0 0 30px}
+    .section-title h2{font-size:clamp(30px,4vw,52px);line-height:1.05;margin:0 0 14px;letter-spacing:-1.8px}
+    .section-title p{color:var(--muted);font-size:18px;line-height:1.65;margin:0}
+
+    .grid{display:grid;gap:18px}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-4{grid-template-columns:repeat(4,1fr)}
+
+    .card{
+      padding:24px;
+      border-radius:24px;
+      background:rgba(255,255,255,.075);
+      border:1px solid var(--line);
+      backdrop-filter:blur(18px);
+      transition:.25s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:hover{transform:translateY(-5px);background:rgba(255,255,255,.11)}
+    .card h3{margin:0 0 10px;font-size:21px;letter-spacing:-.4px}
+    .card p{margin:0;color:var(--muted);line-height:1.6;font-size:15px}
+    .icon{
+      width:44px;height:44px;border-radius:18px;display:grid;place-items:center;
+      background:linear-gradient(135deg,rgba(86,204,242,.22),rgba(168,85,247,.22));
+      margin-bottom:18px;border:1px solid var(--line);
+      font-size:22px;
+    }
+
+    .compare{
+      overflow:hidden;margin-top:22px;
+    }
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:18px;border-bottom:1px solid var(--line);text-align:left;color:var(--soft)}
+    th{color:white;background:rgba(255,255,255,.07)}
+    tr:last-child td{border-bottom:0}
+    td:nth-child(3){color:#fff;font-weight:700}
+
+    .market-map{
+      display:grid;grid-template-columns:1fr .9fr;gap:22px;align-items:stretch;
+    }
+    .china-panel{padding:26px;min-height:440px;position:relative;overflow:hidden}
+    .map-visual{
+      position:absolute;inset:40px 40px 40px 20px;opacity:.9;
+      background:
+        radial-gradient(circle at 72% 34%, rgba(86,204,242,.55) 0 8px, transparent 9px),
+        radial-gradient(circle at 74% 40%, rgba(168,85,247,.65) 0 8px, transparent 9px),
+        radial-gradient(circle at 70% 54%, rgba(236,72,153,.58) 0 8px, transparent 9px),
+        radial-gradient(circle at 66% 57%, rgba(251,191,36,.55) 0 8px, transparent 9px),
+        radial-gradient(circle at 76% 59%, rgba(52,211,153,.55) 0 8px, transparent 9px);
+      border-radius:46% 54% 54% 46% / 35% 40% 60% 65%;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:inset 0 0 100px rgba(86,204,242,.08),0 0 80px rgba(168,85,247,.13);
+    }
+    .city-list{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-end;height:100%}
+    .city{
+      padding:10px 13px;border-radius:999px;background:rgba(255,255,255,.11);border:1px solid var(--line);font-weight:800
+    }
+
+    .pain-solution{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .pain-card{cursor:pointer}
+    .pain-card.active{background:linear-gradient(135deg,rgba(86,204,242,.18),rgba(168,85,247,.16));border-color:rgba(86,204,242,.46)}
+    .solution-box{padding:30px;min-height:360px;display:flex;flex-direction:column;justify-content:center}
+    .solution-box h3{font-size:30px;margin:0 0 14px}
+    .solution-box p{color:var(--soft);font-size:18px;line-height:1.65}
+
+    .timeline{
+      position:relative;padding-left:12px;margin-top:30px;
+      display:grid;gap:18px;
+    }
+    .year{
+      display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:start;
+    }
+    .year-badge{
+      position:sticky;top:95px;
+      padding:16px;border-radius:22px;
+      background:linear-gradient(135deg,rgba(86,204,242,.22),rgba(168,85,247,.22));
+      border:1px solid var(--line);
+      font-size:24px;font-weight:900;text-align:center;
+    }
+    .accordion{display:grid;gap:12px}
+    .acc-item{border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.07);overflow:hidden}
+    .acc-head{
+      width:100%;padding:18px 20px;background:none;color:white;border:0;
+      display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;
+      font-size:18px;font-weight:800;
+    }
+    .acc-body{max-height:0;overflow:hidden;transition:max-height .25s ease}
+    .acc-body-inner{padding:0 20px 20px;color:var(--muted);line-height:1.7}
+    .acc-item.open .acc-body{max-height:280px}
+
+    .tags{display:flex;flex-wrap:wrap;gap:12px}
+    .tag{
+      padding:13px 16px;border-radius:999px;border:1px solid var(--line);
+      background:rgba(255,255,255,.08);
+      font-weight:800;color:var(--soft);
+      transition:.2s ease;
+    }
+    .tag:hover{transform:scale(1.04);background:linear-gradient(135deg,rgba(86,204,242,.2),rgba(236,72,153,.16));color:white}
+
+    .flow{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;
+    }
+    .flow span{
+      padding:13px 15px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-weight:800
+    }
+    .flow i{color:var(--blue);font-style:normal;font-weight:900}
+
+    .advisor{
+      display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:center;
+    }
+    .person{
+      min-height:420px;display:grid;place-items:center;position:relative;overflow:hidden;
+    }
+    .person .circle{
+      width:210px;height:210px;border-radius:50%;
+      background:linear-gradient(135deg,var(--blue),var(--violet),var(--pink));
+      box-shadow:0 0 80px rgba(168,85,247,.35);
+      display:grid;place-items:center;font-size:74px;
+    }
+    .advisor-steps{display:grid;gap:12px}
+    .step{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:rgba(255,255,255,.075);border:1px solid var(--line)}
+    .step-num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(86,204,242,.18);font-weight:900}
+
+    .matrix-wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:stretch}
+    .matrix{
+      min-height:420px;position:relative;padding:30px;
+      background:
+        linear-gradient(90deg,transparent 49.7%,rgba(255,255,255,.15) 50%,transparent 50.3%),
+        linear-gradient(0deg,transparent 49.7%,rgba(255,255,255,.15) 50%,transparent 50.3%),
+        rgba(255,255,255,.06);
+      border:1px solid var(--line);border-radius:28px;
+    }
+    .axis-x,.axis-y{position:absolute;color:var(--muted);font-size:13px;font-weight:800}
+    .axis-x{bottom:12px;left:50%;transform:translateX(-50%)}
+    .axis-y{top:50%;left:10px;transform:rotate(-90deg) translateX(-50%);transform-origin:left top}
+    .bubble{
+      position:absolute;transform:translate(-50%,-50%);
+      padding:12px 15px;border-radius:999px;font-size:15px;font-weight:900;
+      background:rgba(255,255,255,.14);border:1px solid var(--line);cursor:pointer;white-space:nowrap;
+      transition:.2s ease;
+    }
+    .bubble:hover,.bubble.active{background:linear-gradient(135deg,rgba(86,204,242,.55),rgba(168,85,247,.45));transform:translate(-50%,-50%) scale(1.08)}
+    .channel-detail{
+      padding:34px;
+      min-height:420px;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+    .channel-detail h3{
+      font-size:36px;
+      line-height:1.1;
+      margin:0;
+      letter-spacing:-1px;
+    }
+    .channel-summary{
+      padding:20px 22px;
+      border-radius:22px;
+      background:rgba(255,255,255,.075);
+      border:1px solid var(--line);
+      color:var(--soft);
+      font-size:1.1rem;
+      line-height:1.75;
+    }
+    .metric-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:4px;
+    }
+    .metric{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:8px;
+      min-height:112px;
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:rgba(255,255,255,.07);
+      color:var(--soft);
+    }
+    .metric span{
+      font-size:15px;
+      color:var(--muted);
+      font-weight:800;
+    }
+    .metric strong{
+      font-size:22px;
+      color:#fff;
+      line-height:1.25;
+    }
+    .channel-note{
+      margin-top:auto;
+      padding:16px 18px;
+      border-radius:18px;
+      background:linear-gradient(135deg,rgba(86,204,242,.12),rgba(168,85,247,.12));
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.55;
+    }
+
+    .summer-flow{
+      display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px;
+    }
+    .summer-flow .card{min-height:160px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .summer-flow .card strong{font-size:16px;margin-top:10px}
+
+    .final{
+      min-height:88vh;display:grid;place-items:center;text-align:center;
+    }
+    .final h2{font-size:clamp(42px,8vw,94px);line-height:1;margin:0 0 22px;letter-spacing:-3px}
+    .final p{font-size:24px;color:var(--muted);margin:0 0 12px}
+    .footer{
+      padding:34px 0 60px;color:var(--muted);border-top:1px solid var(--line);font-size:13px;
+    }
+
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    .print-btn{
+      position:fixed;right:18px;bottom:18px;z-index:50;
+      width:54px;height:54px;border-radius:50%;border:1px solid var(--line);
+      background:rgba(255,255,255,.12);color:white;backdrop-filter:blur(18px);
+      box-shadow:var(--shadow);cursor:pointer;font-size:21px;
+    }
+
+
+    .lang-switch{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      padding:4px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,.07);
+    }
+    .lang-btn{
+      border:0;
+      color:var(--muted);
+      background:transparent;
+      border-radius:999px;
+      padding:7px 10px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:12px;
+      transition:.2s ease;
+    }
+    .lang-btn.active{
+      color:#fff;
+      background:linear-gradient(135deg,rgba(86,204,242,.42),rgba(168,85,247,.42));
+      box-shadow:0 0 20px rgba(86,204,242,.12);
+    }
+
+    .message-wall{
+      margin-top:24px;
+      padding:26px;
+      border-radius:28px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.055));
+      backdrop-filter:blur(18px);
+    }
+    .message-wall h3{
+      margin:0 0 16px;
+      font-size:28px;
+      letter-spacing:-.6px;
+    }
+    .message-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+    .message-card{
+      padding:18px;
+      min-height:132px;
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.07);
+    }
+    .message-card strong{
+      display:block;
+      font-size:20px;
+      margin-bottom:8px;
+      color:#fff;
+    }
+    .message-card span{
+      color:var(--muted);
+      line-height:1.65;
+      font-size:15.5px;
+    }
+    .funnel-section{
+      margin-top:32px;
+      padding:30px;
+      border-radius:30px;
+      border:1px solid var(--line);
+      background:linear-gradient(135deg,rgba(86,204,242,.09),rgba(168,85,247,.08),rgba(236,72,153,.06));
+      backdrop-filter:blur(18px);
+    }
+    .funnel-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:22px;
+    }
+    .funnel-title h3{
+      margin:0;
+      font-size:34px;
+      letter-spacing:-1px;
+    }
+    .funnel-title p{
+      margin:0;
+      color:var(--muted);
+      max-width:560px;
+      line-height:1.65;
+    }
+    .funnel{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:12px;
+      align-items:stretch;
+    }
+    .funnel-step{
+      position:relative;
+      min-height:185px;
+      padding:18px;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.08);
+      overflow:hidden;
+    }
+    .funnel-step::after{
+      content:"";
+      position:absolute;
+      right:-18px;
+      top:50%;
+      transform:translateY(-50%) rotate(45deg);
+      width:34px;
+      height:34px;
+      background:rgba(255,255,255,.08);
+      border-top:1px solid var(--line);
+      border-right:1px solid var(--line);
+    }
+    .funnel-step:last-child::after{display:none}
+    .funnel-num{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      background:linear-gradient(135deg,rgba(86,204,242,.42),rgba(168,85,247,.42));
+      margin-bottom:14px;
+    }
+    .funnel-step strong{
+      display:block;
+      font-size:19px;
+      margin-bottom:10px;
+      line-height:1.25;
+    }
+    .funnel-step span{
+      display:block;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:15px;
+    }
+    .funnel-note{
+      margin-top:18px;
+      padding:18px 20px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.065);
+      color:var(--soft);
+      line-height:1.7;
+    }
+
+    @media (max-width: 920px){
+      .lang-switch{margin-left:auto}
+    }
+
+
+    .message-wall{
+      margin-top:24px;
+      padding:26px;
+      border-radius:28px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.055));
+      backdrop-filter:blur(18px);
+    }
+    .message-wall h3{
+      margin:0 0 16px;
+      font-size:28px;
+      letter-spacing:-.6px;
+    }
+    .message-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+    }
+    .message-card{
+      padding:18px;
+      min-height:132px;
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.07);
+    }
+    .message-card strong{
+      display:block;
+      font-size:20px;
+      margin-bottom:8px;
+      color:#fff;
+    }
+    .message-card span{
+      color:var(--muted);
+      line-height:1.65;
+      font-size:15.5px;
+    }
+    .funnel-section{
+      margin-top:32px;
+      padding:30px;
+      border-radius:30px;
+      border:1px solid var(--line);
+      background:linear-gradient(135deg,rgba(86,204,242,.09),rgba(168,85,247,.08),rgba(236,72,153,.06));
+      backdrop-filter:blur(18px);
+    }
+    .funnel-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:22px;
+    }
+    .funnel-title h3{
+      margin:0;
+      font-size:34px;
+      letter-spacing:-1px;
+    }
+    .funnel-title p{
+      margin:0;
+      color:var(--muted);
+      max-width:560px;
+      line-height:1.65;
+    }
+    .funnel{
+      display:grid;
+      grid-template-columns:repeat(6,1fr);
+      gap:12px;
+      align-items:stretch;
+    }
+    .funnel-step{
+      position:relative;
+      min-height:185px;
+      padding:18px;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.08);
+      overflow:hidden;
+    }
+    .funnel-step::after{
+      content:"";
+      position:absolute;
+      right:-18px;
+      top:50%;
+      transform:translateY(-50%) rotate(45deg);
+      width:34px;
+      height:34px;
+      background:rgba(255,255,255,.08);
+      border-top:1px solid var(--line);
+      border-right:1px solid var(--line);
+    }
+    .funnel-step:last-child::after{display:none}
+    .funnel-num{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      background:linear-gradient(135deg,rgba(86,204,242,.42),rgba(168,85,247,.42));
+      margin-bottom:14px;
+    }
+    .funnel-step strong{
+      display:block;
+      font-size:19px;
+      margin-bottom:10px;
+      line-height:1.25;
+    }
+    .funnel-step span{
+      display:block;
+      color:var(--muted);
+      line-height:1.55;
+      font-size:15px;
+    }
+    .funnel-note{
+      margin-top:18px;
+      padding:18px 20px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.065);
+      color:var(--soft);
+      line-height:1.7;
+    }
+
+    @media (max-width: 920px){
+      header{border-radius:24px;align-items:flex-start}
+      nav{display:none}
+      .hero-grid,.market-map,.pain-solution,.advisor,.matrix-wrap{grid-template-columns:1fr}
+      .grid.cols-2,.grid.cols-3,.grid.cols-4{grid-template-columns:1fr}
+      .year{grid-template-columns:1fr}
+      .year-badge{position:relative;top:auto;text-align:left}
+      .summer-flow{grid-template-columns:1fr 1fr}
+      .metric-grid{grid-template-columns:1fr}
+      .channel-detail h3{font-size:30px}
+      .message-grid{grid-template-columns:1fr}
+      .funnel-title{display:block}
+      .funnel{grid-template-columns:1fr}
+      .funnel-step::after{display:none}
+      .kpi-row{grid-template-columns:1fr;gap:12px;width:100%}
+      .kpi{min-height:118px;padding:20px 18px}
+      .kpi strong{white-space:normal;font-size:30px}
+      .kpi span{font-size:17px}
+      h1{letter-spacing:-1.8px}
+    }
+
+    @media print{
+      header,.print-btn,.progress,.noise{display:none}
+      body{background:#fff;color:#111}
+      .container{width:100%}
+      section{padding:34px 0;page-break-inside:avoid}
+      .glass,.card,.hero-card{box-shadow:none;background:#fff;border:1px solid #ddd;color:#111}
+      .subtitle,.section-title p,.card p,.solution-box p,.acc-body-inner,.channel-detail p,.footer{color:#444}
+      .gradient-text{color:#111;background:none}
+      .tag,.flow span,.step{background:#fff;color:#111;border-color:#ddd}
+    }
+  </style>
+</head>
+<body class="readable-mode">
+  <div class="progress" id="progress"></div>
+  <div class="noise"></div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <span>K-Premium Strategy Report</span>
+    </div>
+    <nav id="nav">
+      <a href="#why">Why Woosong</a>
+      <a href="#market">Market</a>
+      <a href="#parents">Parents</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#marketing">Marketing</a>
+      <a href="#vision">Vision</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language switch">
+      <button class="lang-btn active" data-lang-btn="ko">한국어</button>
+      <button class="lang-btn" data-lang-btn="zh">简体中文</button>
+    </div>
+  </header>
+
+  <button class="print-btn" onclick="window.print()" title="Print / Save PDF">🖨️</button>
+
+  <main>
+    <section class="hero container" id="top">
+      <div class="hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span> 2026 전략 제안 · 2026.06.V1.0</div>
+          <h1><span class="gradient-text">K-Premium Global AI Leadership Program</span></h1>
+          <p class="subtitle">
+            중국 학부모와 학생을 위한 AI시대 글로벌 인재 양성 프로젝트.
+            한국의 K-Industry, AI 교육, 글로벌 캠퍼스, 산업연계를 결합하여
+            “AI 시대 대체 불가 인재”를 양성하는 프리미엄 교육 과정 제안서.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#why">보고서 시작하기</a>
+            <a class="btn" href="#curriculum">커리큘럼 보기</a>
+            <a class="btn" href="#marketing">마케팅 전략 보기</a>
+          </div>
+        </div>
+
+        <div class="hero-card glass reveal">
+          <div class="orb">
+            <svg viewBox="0 0 760 760" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="K-Premium Product Launch Visual Clean">
+  <defs>
+    <linearGradient id="screenGrad" x1="120" y1="90" x2="640" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#70E4FF" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#9868FF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FF7AD9" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="210" y1="170" x2="550" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6DE0FF"/>
+      <stop offset="0.5" stop-color="#9A6BFF"/>
+      <stop offset="1" stop-color="#F07AFB"/>
+    </linearGradient>
+    <radialGradient id="heroGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(380 320) rotate(90) scale(260)">
+      <stop stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="0.5" stop-color="#7BD8FF" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#7BD8FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="panelShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+    <filter id="neon" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- product screen -->
+  <rect x="90" y="74" width="580" height="585" rx="48" fill="url(#screenGrad)" stroke="white" stroke-opacity="0.20" filter="url(#panelShadow)"/>
+  <rect x="125" y="114" width="510" height="505" rx="36" fill="rgba(7,11,31,.24)" stroke="white" stroke-opacity="0.15"/>
+  <circle cx="380" cy="332" r="230" fill="url(#heroGlow)"/>
+
+  <!-- top product title bar -->
+  <rect x="158" y="146" width="444" height="56" rx="28" fill="white" fill-opacity="0.09" stroke="white" stroke-opacity="0.13"/>
+  <circle cx="191" cy="174" r="8" fill="#6DE0FF"/>
+  <circle cx="217" cy="174" r="8" fill="#9A6BFF"/>
+  <circle cx="243" cy="174" r="8" fill="#F07AFB"/>
+  <text x="405" y="181" text-anchor="middle" fill="white" font-size="18" font-weight="900" letter-spacing="0.7" font-family="Arial, sans-serif">K-PREMIUM ENGINE</text>
+
+  <!-- central engine -->
+  <g filter="url(#neon)">
+    <circle cx="380" cy="350" r="120" stroke="url(#accentGrad)" stroke-width="4" opacity="0.95"/>
+    <circle cx="380" cy="350" r="82" stroke="white" stroke-opacity="0.18" stroke-width="2"/>
+    <circle cx="380" cy="350" r="52" fill="url(#accentGrad)" opacity="0.95"/>
+    <path d="M354 350H406M380 324V376M362 332L398 368M398 332L362 368" stroke="white" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- four clean modules -->
+  <g filter="url(#panelShadow)" font-family="Arial, sans-serif" fill="white">
+    <rect x="166" y="253" width="150" height="78" rx="24" fill="white" fill-opacity="0.10" stroke="white" stroke-opacity="0.16"/>
+    <text x="241" y="301" text-anchor="middle" font-size="23" font-weight="900">Parents</text>
+
+    <rect x="444" y="253" width="150" height="78" rx="24" fill="white" fill-opacity="0.10" stroke="white" stroke-opacity="0.16"/>
+    <text x="519" y="301" text-anchor="middle" font-size="23" font-weight="900">Global</text>
+
+    <rect x="166" y="418" width="150" height="78" rx="24" fill="white" fill-opacity="0.10" stroke="white" stroke-opacity="0.16"/>
+    <text x="241" y="466" text-anchor="middle" font-size="23" font-weight="900">AI × K</text>
+
+    <rect x="444" y="418" width="150" height="78" rx="24" fill="white" fill-opacity="0.10" stroke="white" stroke-opacity="0.16"/>
+    <text x="519" y="466" text-anchor="middle" font-size="23" font-weight="900">Outcome</text>
+  </g>
+
+  <!-- connectors -->
+  <g stroke="url(#accentGrad)" stroke-width="5" stroke-linecap="round" opacity="0.82">
+    <path d="M316 292C342 304 360 320 370 337"/>
+    <path d="M444 292C418 304 400 320 390 337"/>
+    <path d="M316 457C342 444 360 424 370 363"/>
+    <path d="M444 457C418 444 400 424 390 363"/>
+  </g>
+
+  <!-- product label -->
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="white">
+    <text x="380" y="550" font-size="34" font-weight="900">Premium Program OS</text>
+    <text x="380" y="582" font-size="18" opacity="0.74">AI · K-Industry · Global Campus · Career Pathway</text>
+  </g>
+
+  <!-- subtle grid -->
+  <g stroke="white" stroke-opacity="0.07" stroke-width="1">
+    <path d="M158 224H602"/>
+    <path d="M158 524H602"/>
+    <path d="M328 224V524"/>
+    <path d="M432 224V524"/>
+  </g>
+</svg>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><strong>4 Years</strong><span>整合型高端课程</span></div>
+            <div class="kpi"><strong>AI × K</strong><span>未来产业融合教育</span></div>
+            <div class="kpi"><strong>1:1</strong><span>Academic Advisor</span></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="why">
+      <div class="section-title">
+        <h2>01. Why Woosong?</h2>
+        <p>중국 학부모에게는 “왜 이 대학이어야 하는가?”가 가장 먼저 설득되어야 한다.</p>
+      </div>
+
+      <div class="grid cols-4">
+        <div class="card"><div class="icon">🌐</div><h3>Global Campus</h3><p>다국적 학생들과 함께 학습하며, 입학과 동시에 글로벌 협업 환경을 경험한다.</p></div>
+        <div class="card"><div class="icon">🏛️</div><h3>SolBridge Success</h3><p>국제화 교육의 성공 모델을 보유한 대학 재단의 경험을 확장한다.</p></div>
+        <div class="card"><div class="icon">👨‍🏫</div><h3>International Faculty</h3><p>국내외 교수진과 글로벌 기준의 수업 경험을 제공한다.</p></div>
+        <div class="card"><div class="icon">🤖</div><h3>AI Education</h3><p>모든 직업과 산업교육에 AI를 융합하는 미래형 교육 방향을 제시한다.</p></div>
+        <div class="card"><div class="icon">📜</div><h3>Foundation Legacy</h3><p>재단의 역사성과 교육 철학을 기반으로, 단기 유행이 아닌 지속 가능한 글로벌 교육 모델을 제시한다.</p></div>
+        <div class="card"><div class="icon">🇰🇷</div><h3>Korea Education Power</h3><p>교육을 통해 빠르게 성장한 한국의 발전 경험을 학습 자산으로 전환해 중국 학생의 미래 전환력을 높인다.</p></div>
+      </div>
+
+      <div class="compare glass">
+        <table>
+          <thead>
+            <tr><th>비교 항목</th><th>일반 대학</th><th>Woosong K-Premium 방향</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>국제화 경험</td><td>제한적 교류 중심</td><td>다국적 학생과 실제 협업 중심</td></tr>
+            <tr><td>AI 교육</td><td>단일 교과목 중심</td><td>전공·산업·창업 전 과정에 AI 융합</td></tr>
+            <tr><td>K-Industry</td><td>문화 소개 수준</td><td>K-Food, K-Beauty, K-Content의 산업 Chain 이해</td></tr>
+            <tr><td>진로 지원</td><td>일반 상담 중심</td><td>1:1 Academic Advisor + 산업연계 + 인턴십</td></tr>
+            <tr><td>중국 학부모 설득력</td><td>학위 중심</td><td>학습 결과, 취업, 창업, 글로벌 성장 중심</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container reveal" id="market">
+      <div class="section-title">
+        <h2>02. China Market Opportunity</h2>
+        <p>공략 대상은 상해·항저우·광저우·심천·북경 등 중산층 이상 가정과 국제학교·이중언어학교 학생이다. 이들은 해외교육 이해도가 높고, 학비 지불 능력과 글로벌 진로 기대가 크다.</p>
+      </div>
+
+      <div class="market-map">
+        <div class="china-panel glass">
+          <div class="map-visual"></div>
+          <div class="city-list">
+            <span class="city">上海 Shanghai</span>
+            <span class="city">杭州 Hangzhou</span>
+            <span class="city">广州 Guangzhou</span>
+            <span class="city">深圳 Shenzhen</span>
+            <span class="city">北京 Beijing</span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card"><h3>Target Family</h3><p>중산층 이상, 기업가 가정, 해외교육 경험 가정, 국제교육에 관심이 높은 학부모.</p></div>
+          <div class="card"><h3>Target School</h3><p>국제학교, 이중언어학교, 국제부, IB / AP / A-Level 과정 학생.</p></div>
+          <div class="card"><h3>Decision Logic</h3><p>중국 학부모는 “유학 자체”보다 “유학 후 결과”를 본다. 취업, 창업, 산업연계, 안전성, 비용 대비 가치가 핵심이다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="parents">
+      <div class="section-title">
+        <h2>03. What Chinese Parents Really Want</h2>
+        <p>중국 학부모의 핵심 질문은 단순하다. “이 과정이 우리 아이의 미래를 실제로 바꿀 수 있는가?” 아래 카드를 클릭하면 대응 전략이 바뀐다.</p>
+      </div>
+
+      <div class="pain-solution">
+        <div class="grid cols-2" id="painCards">
+          <div class="card pain-card active" data-title="AI 시대 대체 불가 인재" data-title-zh="AI 时代不可替代人才" data-desc="AI가 직업을 대체하는 시대에 학생이 AI를 사용하는 사람, 관리하는 사람, 새로운 비즈니스 가치를 만드는 사람으로 성장하도록 설계한다." data-desc-zh="在 AI 正在替代部分职业的时代，课程应帮助学生成长为使用 AI、管理 AI，并创造新商业价值的人。"><h3>AI가 아이를 대체하지 않을까?</h3><p>AI 시대 불안감</p></div>
+          <div class="card pain-card" data-title="산업연계와 진로 결과" data-title-zh="产业联动与职业结果" data-desc="커리큘럼은 단순 수업이 아니라 인턴십, 기업 프로젝트, 창업 프로젝트와 연결되어 학습 이후의 결과를 보여준다." data-desc-zh="课程不只是课堂教学，而是与实习、企业项目、创业项目连接，展示学习之后的实际成果。"><h3>졸업 후 무엇을 할 수 있나?</h3><p>취업·창업 가능성</p></div>
+          <div class="card pain-card" data-title="글로벌 학습 환경" data-title-zh="全球化学习环境" data-desc="서양 국가로 가지 않아도 한국 캠퍼스 안에서 다국적 학생들과 협업하고 글로벌 네트워크를 형성한다." data-desc-zh="即使不去欧美国家，也能在韩国校园中与多国学生协作，形成全球化网络。"><h3>진짜 국제화인가?</h3><p>다국적 교류와 글로벌 네트워크</p></div>
+          <div class="card pain-card" data-title="가성비·가심비·가실비" data-title-zh="性价比 · 情绪价值 · 实际成果价值" data-desc="서구권 대비 비용 부담은 낮추고, 안전한 도시·산업연계·AI 교육·글로벌 협업 경험을 결합해 투자 설득력을 높인다." data-desc-zh="相较欧美留学降低成本压力，同时结合安全城市、产业联动、AI 教育与全球协作经验，提高投资说服力。"><h3>유학비용이 가치 있는가?</h3><p>비용 대비 실질 결과</p></div>
+          <div class="card pain-card" data-title="암기형 학습에서 창의형 인재로" data-title-zh="从应试型学习转向创造型人才" data-desc="대입 중심의 암기·주입식 교육을 경험한 학생들이 대학 단계에서 창의적 발상, 토론, 프로젝트, 글로벌 협업 방식으로 빠르게 전환하도록 돕는다." data-desc-zh="帮助经历高考式记忆与灌输教育的学生，在大学阶段快速转向创意思维、讨论式学习、项目实践与全球协作。"><h3>우리 아이가 창의형 인재로 전환할 수 있나?</h3><p>응시 교육 이후의 성장 전환</p></div>
+        </div>
+
+        <div class="solution-box glass" id="solutionBox">
+          <h3>AI 시대 대체 불가 인재</h3>
+          <p>AI가 직업을 대체하는 시대에 학생이 AI를 사용하는 사람, 관리하는 사람, 새로운 비즈니스 가치를 만드는 사람으로 성장하도록 설계한다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="curriculum">
+      <div class="section-title">
+        <h2>04. K-Premium Curriculum</h2>
+        <p>단일 과목의 나열이 아니라, 4년 동안 “기초역량 → K-산업 이해 → AI 비즈니스 융합 → 글로벌 실전 프로젝트”로 성장하는 통합형 과정이다.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="year">
+          <div class="year-badge">Year 1</div>
+          <div class="accordion">
+            <div class="acc-item open"><button class="acc-head">Global Foundation <span>＋</span></button><div class="acc-body"><div class="acc-body-inner">AI Literacy, Global Communication, Design Thinking, Intercultural Understanding. 학생은 글로벌 학습 태도와 AI 기초 활용 능력을 만든다.</div></div></div>
+          </div>
+        </div>
+        <div class="year">
+          <div class="year-badge">Year 2</div>
+          <div class="accordion">
+            <div class="acc-item"><button class="acc-head">K-Industry Exploration <span>＋</span></button><div class="acc-body"><div class="acc-body-inner">K-Food, K-Beauty, K-Content, Consumer Psychology, K-Culture 확산의 산업심리와 소비자 심리를 학습한다.</div></div></div>
+          </div>
+        </div>
+        <div class="year">
+          <div class="year-badge">Year 3</div>
+          <div class="accordion">
+            <div class="acc-item"><button class="acc-head">AI Business Integration <span>＋</span></button><div class="acc-body"><div class="acc-body-inner">AI Marketing, AI Branding, AI Agent Application, Supply Chain Management. 전통산업을 AI Agent로 발전시키는 방법을 배운다.</div></div></div>
+          </div>
+        </div>
+        <div class="year">
+          <div class="year-badge">Year 4</div>
+          <div class="accordion">
+            <div class="acc-item"><button class="acc-head">Global Capstone Project <span>＋</span></button><div class="acc-body"><div class="acc-body-inner">Industry Internship, Startup Project, Global Consulting Project, Graduation Portfolio. 실전 결과물을 통해 취업·창업·진학으로 연결한다.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="keywords">
+      <div class="section-title">
+        <h2>05. Attractive Keywords for Chinese Parents & Students</h2>
+        <p>커리큘럼을 만드는 교수진에게 제공해야 할 핵심 키워드다. 과목명보다 중요한 것은 중국 학부모가 듣고 바로 이해할 수 있는 “결과 중심 언어”다.</p>
+      </div>
+
+      <div class="tags">
+        <span class="tag">AI 시대 대체불가 인재</span>
+        <span class="tag">Global Leadership</span>
+        <span class="tag">Global Network</span>
+        <span class="tag">AI Entrepreneurship</span>
+        <span class="tag">Global Branding</span>
+        <span class="tag">Supply Chain 구축</span>
+        <span class="tag">Creator Economy</span>
+        <span class="tag">Cross-Cultural Collaboration</span>
+        <span class="tag">Future Workforce</span>
+        <span class="tag">Industry Transformation</span>
+        <span class="tag">K-Culture Innovation</span>
+        <span class="tag">AI Agent 활용 능력</span>
+        <span class="tag">Fast Follower → Creator / Leader</span>
+      </div>
+      <div class="message-wall">
+        <h3>중국 학부모 설득형 메시지</h3>
+        <div class="message-grid">
+          <div class="message-card"><strong>한국 유학은 새로운 트렌드</strong><span>한국에서 글로벌 학생을 만나고, 서구권 유학 전 단계의 안전한 Test Bed로 활용할 수 있다.</span></div>
+          <div class="message-card"><strong>주소는 한국, 무대는 세계</strong><span>한국에 머무르지만 학습·창업·취업의 무대는 글로벌 시장으로 확장된다.</span></div>
+          <div class="message-card"><strong>AI 시대 국경 없는 인재</strong><span>어느 나라에서 일하느냐보다, AI와 협업해 가치를 만드는 능력이 중요해진다.</span></div>
+          <div class="message-card"><strong>Fast Follower에서 Creator로</strong><span>K-Culture의 확산 방식과 산업 심리를 배워 모방자가 아니라 창조자·리더로 전환한다.</span></div>
+          <div class="message-card"><strong>안전한 도시와 합리적 비용</strong><span>치안, 생활 안정성, 학비 부담, 체류 비용을 함께 고려하는 고효율 유학 선택지다.</span></div>
+          <div class="message-card"><strong>성공 사례를 보고 따라오는 선택</strong><span>SolBridge와 졸업생 사례를 통해 “먼저 선택한 사람들의 결과”를 보여주는 전략이 필요하다.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="outcomes">
+      <div class="section-title">
+        <h2>06. Learning Outcomes</h2>
+        <p>중국 학부모와 학생이 만족할 수 있는 학습 후 예상 결과를 명확히 제시한다. 홍보 포인트는 “무엇을 배운다”가 아니라 “무엇을 할 수 있게 된다”이다.</p>
+      </div>
+
+      <div class="grid cols-3">
+        <div class="card"><div class="icon">🧠</div><h3>AI Capability</h3><p>AI Agent를 활용해 마케팅, 브랜딩, 프로젝트 운영, 산업문제 해결에 적용한다.</p></div>
+        <div class="card"><div class="icon">💼</div><h3>Global Career</h3><p>다국적 기업, 국제 프로젝트, 한국·중국·글로벌 시장에서 진로를 설계한다.</p></div>
+        <div class="card"><div class="icon">🚀</div><h3>Startup</h3><p>K-Industry와 AI를 결합한 창업 아이디어를 실험하고 포트폴리오화한다.</p></div>
+        <div class="card"><div class="icon">🏷️</div><h3>Brand Builder</h3><p>AI 시대의 글로벌 브랜딩, K-Culture 확산, 소비자 심리 공략 방법을 익힌다.</p></div>
+        <div class="card"><div class="icon">🔗</div><h3>Supply Chain</h3><p>산업 Chain과 공급망 구축 방식을 이해하고 비즈니스 확장 전략을 설계한다.</p></div>
+        <div class="card"><div class="icon">🤝</div><h3>Collaboration</h3><p>다국적 학생들과 학업·창업·취업 프로젝트를 함께 수행한다.</p></div>
+      </div>
+
+      <div class="flow">
+        <span>Student</span><i>→</i><span>Curriculum</span><i>→</i><span>Internship</span><i>→</i><span>Global Project</span><i>→</i><span>Employment / Startup</span>
+      </div>
+    </section>
+
+    <section class="container reveal" id="advisor">
+      <div class="section-title">
+        <h2>07. Academic Advisor System</h2>
+        <p>중국 학부모 설득의 강력한 장치다. 학생이 혼자 유학하는 것이 아니라, 4년 동안 전담 학습·진로 관리 시스템 안에 들어간다는 신뢰를 제공한다.</p>
+      </div>
+
+      <div class="advisor">
+        <div class="person glass"><div class="circle">👤</div></div>
+        <div class="advisor-steps">
+          <div class="step"><span class="step-num">1</span><strong>Personal Academic Advisor</strong><span>학습 계획 및 적응 관리</span></div>
+          <div class="step"><span class="step-num">2</span><strong>Career Planning</strong><span>진로 방향 및 포트폴리오 설계</span></div>
+          <div class="step"><span class="step-num">3</span><strong>Industry Mentor</strong><span>산업연계 및 실무 프로젝트 연결</span></div>
+          <div class="step"><span class="step-num">4</span><strong>Internship Matching</strong><span>인턴십·현장 경험 기회 발굴</span></div>
+          <div class="step"><span class="step-num">5</span><strong>Employment / Startup</strong><span>취업 또는 창업 결과로 연결</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="marketing">
+      <div class="section-title">
+        <h2>08. Marketing Strategy</h2>
+        <p>현재 중국 학부모가 정보를 얻는 지점은 분산되어 있다. 유학원, 인플루언서, 학습 어드바이저, 학교, 커뮤니티, 세미나를 비용과 효과 기준으로 조합해야 한다.</p>
+      </div>
+
+      <div class="matrix-wrap">
+        <div class="matrix">
+          <span class="axis-y">효과 높음</span>
+          <span class="axis-x">비용 높음</span>
+          <span class="bubble active" style="left:35%;top:22%" data-channel="국제학교 / 이중언어학교" data-cost="중간" data-impact="매우 높음" data-priority="1순위" data-desc="정확한 타깃 학생과 학부모를 동시에 만날 수 있다. IB/AP/A-Level 학생 대상 설명회와 상담이 가장 직접적이다.">국제학교</span>
+          <span class="bubble" style="left:68%;top:26%" data-channel="Summer Camp" data-cost="높음" data-impact="매우 높음" data-priority="핵심 전환 장치" data-desc="학부모가 직접 캠퍼스와 수업, 교수진, 도시 안전성을 경험하게 하므로 신뢰 형성에 강하다.">Summer Camp</span>
+          <span class="bubble" style="left:52%;top:38%" data-channel="고급 유학원" data-cost="중간~높음" data-impact="높음" data-priority="2순위" data-desc="이미 유학 의사가 있는 학부모에게 접근 가능하다. 단, 수수료·브랜드 통제·메시지 일관성 관리가 필요하다.">유학원</span>
+          <span class="bubble" style="left:28%;top:45%" data-channel="Academic Advisor" data-cost="중간" data-impact="높음" data-priority="1.5순위" data-desc="단순 홍보보다 학습·진로 상담 방식으로 접근하면 중국 학부모에게 신뢰도가 높다.">Advisor</span>
+          <span class="bubble" style="left:22%;top:62%" data-channel="小红书 KOL/KOC" data-cost="낮음~중간" data-impact="중간~높음" data-priority="콘텐츠 확산" data-desc="검색형 플랫폼으로 장기 노출에 유리하다. 학생 후기, 캠퍼스 생활, 취업 스토리 콘텐츠가 효과적이다.">小红书</span>
+          <span class="bubble" style="left:18%;top:74%" data-channel="微信社群" data-cost="낮음" data-impact="중간" data-priority="보조 채널" data-desc="학부모 커뮤니티와 설명회 후속 관리에 적합하다. 신뢰 관계 유지와 상담 전환에 활용한다.">微信</span>
+          <span class="bubble" style="left:58%;top:58%" data-channel="학부모 세미나" data-cost="중간~높음" data-impact="높음" data-priority="전환 이벤트" data-desc="학비, 안전, 취업, AI 시대 진로에 대한 불안을 한 번에 해소할 수 있는 오프라인 설득 채널이다.">세미나</span>
+        </div>
+
+        <div class="channel-detail glass" id="channelDetail">
+          <h3>국제학교 / 이중언어학교</h3>
+          <div class="channel-summary">정확한 타깃 학생과 학부모를 동시에 만날 수 있다. IB/AP/A-Level 학생 대상 설명회와 상담이 가장 직접적이다.</div>
+          <div class="metric-grid">
+            <div class="metric"><span>비용</span><strong>중간</strong></div>
+            <div class="metric"><span>효과</span><strong>매우 높음</strong></div>
+            <div class="metric"><span>우선순위</span><strong>1순위</strong></div>
+          </div>
+          <div class="channel-note">클릭한 채널별로 비용·효과·우선순위가 바뀝니다. 실제 예산과 전환율 데이터가 확보되면 수치형 지표로 확장할 수 있습니다.</div>
+        </div>
+      </div>
+
+      <div class="funnel-section">
+        <div class="funnel-title">
+          <h3>Parent Contact Funnel</h3>
+          <p>마케팅 채널은 각각 따로 움직이는 것이 아니라, 학부모의 신뢰를 단계적으로 높이는 전환 경로로 설계되어야 한다.</p>
+        </div>
+        <div class="funnel">
+          <div class="funnel-step"><div class="funnel-num">1</div><strong>외국어고·국제학교 자료 발송</strong><span>중국 주요 도시의 외국어고, 국제부, 이중언어학교에 홍보물을 직접 발송한다.</span></div>
+          <div class="funnel-step"><div class="funnel-num">2</div><strong>Online Zoom 설명회</strong><span>첫 접점은 가볍게 온라인 설명회로 시작해 과정의 핵심 가치와 결과를 전달한다.</span></div>
+          <div class="funnel-step"><div class="funnel-num">3</div><strong>현지 방문 세미나</strong><span>반응이 있는 지역과 학교를 중심으로 직접 방문 설명회를 개최한다.</span></div>
+          <div class="funnel-step"><div class="funnel-num">4</div><strong>1:1 Academic Advisor 상담</strong><span>학습 계획, 진로, 비용, 체류, 인턴십 가능성을 개인별로 상담한다.</span></div>
+          <div class="funnel-step"><div class="funnel-num">5</div><strong>학부모 참관 Summer Camp</strong><span>최소 참관 인원이 충족될 경우 캠퍼스·교수진·산업체험형 프로그램을 준비한다.</span></div>
+          <div class="funnel-step"><div class="funnel-num">6</div><strong>정식 지원 전환</strong><span>학생의 관심과 학부모의 신뢰가 형성된 뒤 입학 지원으로 연결한다.</span></div>
+        </div>
+        <div class="funnel-note">
+          핵심은 “광고 → 지원”이 아니라 “정보 제공 → 신뢰 형성 → 개인 상담 → 체험 → 지원”의 순서다. 류실장과 협의하여 비용과 효과를 고려한 우선 실행 채널을 정해야 한다.
+        </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="success">
+      <div class="section-title">
+        <h2>09. Key Success Factors</h2>
+        <p>성공 포인트는 SolBridge의 선례, 우송대의 국제화 이미지, AI 융합 교육, K-Industry 산업 체인, 그리고 중국 학부모가 이해할 수 있는 결과 중심 홍보다.</p>
+      </div>
+
+      <div class="grid cols-3">
+        <div class="card"><h3>SolBridge 성공 결과</h3><p>만족 사례와 선례를 보여주면 follower 효과를 만들 수 있다.</p></div>
+        <div class="card"><h3>글로벌 학생 구성</h3><p>“전세계 학생들이 유학오는 대학”이라는 메시지를 강화한다.</p></div>
+        <div class="card"><h3>우수 교수진</h3><p>국내 분야별 교수진과 외국 교수진의 강점을 시각화한다.</p></div>
+        <div class="card"><h3>타학교 교류</h3><p>글로벌 교류와 협력 네트워크를 부각한다.</p></div>
+        <div class="card"><h3>졸업생 스토리</h3><p>UN, 정부, 글로벌 기업, 대회 수상 등 성공 사례를 확보한다.</p></div>
+        <div class="card"><h3>K-Power × AI</h3><p>K-Food, K-Culture, AI 접목 능력과 산업 노하우를 결합한다.</p></div>
+        <div class="card"><h3>대전 과학·교육 도시</h3><p>안전하고 혁신적인 도시 이미지를 학부모 설득에 활용한다.</p></div>
+        <div class="card"><h3>가성비·가심비·가실비</h3><p>비용, 만족도, 실제 결과를 동시에 제시한다.</p></div>
+        <div class="card"><h3>AI 시대 글로벌 인재</h3><p>국경 없이 일하고 협업하는 인재 양성소로 포지셔닝한다.</p></div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="summer">
+      <div class="section-title">
+        <h2>10. Parent-Visit Summer Camp</h2>
+        <p>학부모 참관형 썸머 캠프는 단순 체험 행사가 아니라 고관여 학부모를 실제 지원으로 전환시키는 전략적 장치가 될 수 있다.</p>
+      </div>
+
+      <div class="summer-flow">
+        <div class="card"><div class="icon">👨‍👩‍👧</div><strong>중국 학부모</strong></div>
+        <div class="card"><div class="icon">✈️</div><strong>한국 방문</strong></div>
+        <div class="card"><div class="icon">🏫</div><strong>캠퍼스 투어</strong></div>
+        <div class="card"><div class="icon">👨‍🏫</div><strong>교수진 만남</strong></div>
+        <div class="card"><div class="icon">🏭</div><strong>기업·산업 방문</strong></div>
+        <div class="card"><div class="icon">📝</div><strong>정식 지원 전환</strong></div>
+      </div>
+    </section>
+
+    <section class="container final reveal" id="vision">
+      <div>
+        <p>Final Positioning</p>
+        <h2><span class="gradient-text">Address in Korea<br/>Stage in the World</span></h2>
+        <p>AI 시대 대체 불가 인재 양성</p>
+        <p>K-Premium Global AI Leadership Program</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <strong>NexAeon · Builder by Joey · Woosong University © 2026</strong><br/>
+        2026 전략 제안 · 2026.06.V1.0
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = scrolled + '%';
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+    }, {threshold:.12});
+    revealEls.forEach(el=>io.observe(el));
+
+    const sections = [...document.querySelectorAll('section[id]')];
+    const navLinks = [...document.querySelectorAll('nav a')];
+    window.addEventListener('scroll', ()=>{
+      let current = '';
+      sections.forEach(sec=>{
+        if(window.scrollY >= sec.offsetTop - 160) current = sec.id;
+      });
+      navLinks.forEach(a=>{
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+
+    document.querySelectorAll('.acc-head').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const item = btn.closest('.acc-item');
+        item.classList.toggle('open');
+      });
+    });
+
+    const painCards = document.querySelectorAll('.pain-card');
+    const solutionBox = document.getElementById('solutionBox');
+    painCards.forEach(card=>{
+      card.addEventListener('click', ()=>{
+        painCards.forEach(c=>c.classList.remove('active'));
+        card.classList.add('active');
+        const title = currentLang === 'zh' ? (card.dataset.titleZh || card.dataset.title) : card.dataset.title;
+        const desc = currentLang === 'zh' ? (card.dataset.descZh || card.dataset.desc) : card.dataset.desc;
+        solutionBox.innerHTML = '<h3>' + title + '</h3><p>' + desc + '</p>';
+      });
+    });
+
+    const bubbles = document.querySelectorAll('.bubble');
+    const detail = document.getElementById('channelDetail');
+
+    const zhMap = {
+      "K-Premium Strategy Report": "K-Premium 战略报告",
+      "2026 전략 제안 · 2026.06.V1.0": "2026 战略提案 · 交互式执行报告",
+      "중국 학부모와 학생을 위한 AI시대 글로벌 인재 양성 프로젝트.\n            한국의 K-Industry, AI 교육, 글로벌 캠퍼스, 산업연계를 결합하여\n            “AI 시대 대체 불가 인재”를 양성하는 프리미엄 교육 과정 제안서.": "面向中国家长与学生的 AI 时代全球化人才培养项目。\n            结合韩国 K-Industry、AI 教育、全球化校园与产业联动，\n            打造培养“AI 时代不可替代人才”的高端教育课程方案。",
+      "보고서 시작하기": "开始阅读报告",
+      "커리큘럼 보기": "查看课程体系",
+      "마케팅 전략 보기": "查看市场策略",
+      "통합형 성장 트랙": "整合型高端课程",
+      "AI × K 산업 엔진": "未来产业融合教育",
+      "01. Why Woosong?": "01. 为什么是 Woosong？",
+      "중국 학부모에게는 “왜 이 대학이어야 하는가?”가 가장 먼저 설득되어야 한다.": "对中国家长而言，首先需要被说服的问题是：“为什么一定是这所大学？”",
+      "다국적 학생들과 함께 학습하며, 입학과 동시에 글로벌 협업 환경을 경험한다.": "与多国籍学生共同学习，入学后即可体验全球协作环境。",
+      "국제화 교육의 성공 모델을 보유한 대학 재단의 경험을 확장한다.": "延伸已经拥有国际化教育成功模式的大学财团经验。",
+      "국내외 교수진과 글로벌 기준의 수업 경험을 제공한다.": "提供国内外教授团队与符合全球标准的课堂体验。",
+      "모든 직업과 산업교육에 AI를 융합하는 미래형 교육 방향을 제시한다.": "提出将 AI 融入所有职业与产业教育的未来型教育方向。",
+      "비교 항목": "比较项目",
+      "일반 대학": "一般大学",
+      "Woosong K-Premium 방향": "Woosong K-Premium 方向",
+      "국제화 경험": "国际化经验",
+      "제한적 교류 중심": "以有限交流为主",
+      "다국적 학생과 실제 협업 중심": "以多国籍学生的真实协作为核心",
+      "AI 교육": "AI 教育",
+      "단일 교과목 중심": "以单一课程为主",
+      "전공·산업·창업 전 과정에 AI 융합": "将 AI 融入专业、产业与创业全过程",
+      "문화 소개 수준": "停留在文化介绍层面",
+      "K-Food, K-Beauty, K-Content의 산업 Chain 이해": "理解 K-Food、K-Beauty、K-Content 的产业链",
+      "진로 지원": "职业发展支持",
+      "일반 상담 중심": "以一般咨询为主",
+      "1:1 Academic Advisor + 산업연계 + 인턴십": "1:1 Academic Advisor + 产业联动 + 实习",
+      "중국 학부모 설득력": "中国家长说服力",
+      "학위 중심": "以学历为核心",
+      "학습 결과, 취업, 창업, 글로벌 성장 중심": "以学习成果、就业、创业与全球成长为核心",
+      "02. China Market Opportunity": "02. 中国市场机会",
+      "공략 대상은 상해·항저우·광저우·심천·북경 등 중산층 이상 가정과 국제학교·이중언어학교 학생이다. 이들은 해외교육 이해도가 높고, 학비 지불 능력과 글로벌 진로 기대가 크다.": "目标对象是上海、杭州、广州、深圳、北京等城市的中产以上家庭，以及国际学校、双语学校学生。他们对海外教育理解度较高，具备学费支付能力，并对全球化职业发展有较高期待。",
+      "Target Family": "目标家庭",
+      "중산층 이상, 기업가 가정, 해외교육 경험 가정, 국제교육에 관심이 높은 학부모.": "中产以上家庭、企业家家庭、有海外教育经验的家庭，以及高度关注国际教育的家长。",
+      "Target School": "目标学校",
+      "국제학교, 이중언어학교, 국제부, IB / AP / A-Level 과정 학생.": "国际学校、双语学校、国际部，以及 IB / AP / A-Level 课程学生。",
+      "Decision Logic": "决策逻辑",
+      "중국 학부모는 “유학 자체”보다 “유학 후 결과”를 본다. 취업, 창업, 산업연계, 안전성, 비용 대비 가치가 핵심이다.": "中国家长关注的不是“留学本身”，而是“留学后的结果”。就业、创业、产业联动、安全性与性价比是核心。",
+      "03. What Chinese Parents Really Want": "03. 中国家长真正想要什么",
+      "중국 학부모의 핵심 질문은 단순하다. “이 과정이 우리 아이의 미래를 실제로 바꿀 수 있는가?” 아래 카드를 클릭하면 대응 전략이 바뀐다.": "中国家长的核心问题很简单：“这个课程能否真正改变孩子的未来？”点击下方卡片，可切换对应策略。",
+      "AI가 아이를 대체하지 않을까?": "AI 会不会取代孩子？",
+      "AI 시대 불안감": "AI 时代的不安",
+      "졸업 후 무엇을 할 수 있나?": "毕业后能做什么？",
+      "취업·창업 가능성": "就业与创业可能性",
+      "진짜 국제화인가?": "是否真正国际化？",
+      "다국적 교류와 글로벌 네트워크": "多国交流与全球人脉",
+      "유학비용이 가치 있는가?": "留学费用是否值得？",
+      "비용 대비 실질 결과": "投入成本与实际结果",
+      "AI 시대 대체 불가 인재": "AI 时代不可替代人才",
+      "AI가 직업을 대체하는 시대에 학생이 AI를 사용하는 사람, 관리하는 사람, 새로운 비즈니스 가치를 만드는 사람으로 성장하도록 설계한다.": "在 AI 正在替代部分职业的时代，课程应帮助学生成长为使用 AI、管理 AI，并创造新商业价值的人。",
+      "04. K-Premium Curriculum": "04. K-Premium 课程体系",
+      "단일 과목의 나열이 아니라, 4년 동안 “기초역량 → K-산업 이해 → AI 비즈니스 융합 → 글로벌 실전 프로젝트”로 성장하는 통합형 과정이다.": "这不是单一课程的堆叠，而是一个四年成长路径：“基础能力 → K-产业理解 → AI 商业融合 → 全球实战项目”。",
+      "AI Literacy, Global Communication, Design Thinking, Intercultural Understanding. 학생은 글로벌 학습 태도와 AI 기초 활용 능력을 만든다.": "AI 素养、全球沟通、设计思维、跨文化理解。学生建立全球化学习态度与 AI 基础应用能力。",
+      "K-Food, K-Beauty, K-Content, Consumer Psychology, K-Culture 확산의 산업심리와 소비자 심리를 학습한다.": "学习 K-Food、K-Beauty、K-Content、消费者心理，以及 K-Culture 扩散背后的产业心理与消费心理。",
+      "AI Marketing, AI Branding, AI Agent Application, Supply Chain Management. 전통산업을 AI Agent로 발전시키는 방법을 배운다.": "AI 营销、AI 品牌、AI Agent 应用、供应链管理。学习如何用 AI Agent 推动传统产业升级。",
+      "Industry Internship, Startup Project, Global Consulting Project, Graduation Portfolio. 실전 결과물을 통해 취업·창업·진학으로 연결한다.": "产业实习、创业项目、全球咨询项目、毕业作品集。通过实际成果连接就业、创业与升学。",
+      "05. Attractive Keywords for Chinese Parents & Students": "05. 面向中国家长与学生的吸引力关键词",
+      "커리큘럼을 만드는 교수진에게 제공해야 할 핵심 키워드다. 과목명보다 중요한 것은 중국 학부모가 듣고 바로 이해할 수 있는 “결과 중심 언어”다.": "这是应提供给课程设计教授的核心关键词。比课程名称更重要的是中国家长一听就能理解的“结果导向语言”。",
+      "AI 시대 대체불가 인재": "AI 时代不可替代人才",
+      "Supply Chain 구축": "供应链构建",
+      "AI Agent 활용 능력": "AI Agent 应用能力",
+      "06. Learning Outcomes": "06. 学习成果",
+      "중국 학부모와 학생이 만족할 수 있는 학습 후 예상 결과를 명확히 제시한다. 홍보 포인트는 “무엇을 배운다”가 아니라 “무엇을 할 수 있게 된다”이다.": "需要明确呈现中国家长与学生都能满意的学习后成果。宣传重点不是“学什么”，而是“学完后能做什么”。",
+      "AI Agent를 활용해 마케팅, 브랜딩, 프로젝트 운영, 산업문제 해결에 적용한다.": "能够运用 AI Agent 进行营销、品牌、项目运营与产业问题解决。",
+      "다국적 기업, 국제 프로젝트, 한국·중국·글로벌 시장에서 진로를 설계한다.": "面向跨国企业、国际项目、韩国、中国及全球市场进行职业规划。",
+      "K-Industry와 AI를 결합한 창업 아이디어를 실험하고 포트폴리오화한다.": "实验将 K-Industry 与 AI 结合的创业构想，并形成作品集。",
+      "AI 시대의 글로벌 브랜딩, K-Culture 확산, 소비자 심리 공략 방법을 익힌다.": "掌握 AI 时代的全球品牌打造、K-Culture 扩散与消费者心理策略。",
+      "산업 Chain과 공급망 구축 방식을 이해하고 비즈니스 확장 전략을 설계한다.": "理解产业链与供应链构建方式，设计商业扩展战略。",
+      "다국적 학생들과 학업·창업·취업 프로젝트를 함께 수행한다.": "与多国籍学生共同完成学习、创业与就业相关项目。",
+      "07. Academic Advisor System": "07. Academic Advisor 制度",
+      "중국 학부모 설득의 강력한 장치다. 학생이 혼자 유학하는 것이 아니라, 4년 동안 전담 학습·진로 관리 시스템 안에 들어간다는 신뢰를 제공한다.": "这是说服中国家长的强力机制。它传达的信息是：学生不是一个人出国，而是进入四年制专属学习与职业管理系统。",
+      "학습 계획 및 적응 관리": "学习计划与适应管理",
+      "진로 방향 및 포트폴리오 설계": "职业方向与作品集设计",
+      "산업연계 및 실무 프로젝트 연결": "产业联动与实务项目连接",
+      "인턴십·현장 경험 기회 발굴": "实习与现场经验机会发掘",
+      "취업 또는 창업 결과로 연결": "连接就业或创业结果",
+      "08. Marketing Strategy": "08. 市场推广策略",
+      "현재 중국 학부모가 정보를 얻는 지점은 분산되어 있다. 유학원, 인플루언서, 학습 어드바이저, 학교, 커뮤니티, 세미나를 비용과 효과 기준으로 조합해야 한다.": "目前中国家长获取信息的渠道较分散。需要从成本与效果角度组合留学机构、KOL/KOC、学习顾问、学校、社群与说明会。",
+      "효과 높음": "效果高",
+      "비용 높음": "成本高",
+      "국제학교": "国际学校",
+      "유학원": "留学机构",
+      "세미나": "说明会",
+      "비용": "成本",
+      "효과": "效果",
+      "우선순위": "优先级",
+      "09. Key Success Factors": "09. 核心成功因素",
+      "성공 포인트는 SolBridge의 선례, 우송대의 국제화 이미지, AI 융합 교육, K-Industry 산업 체인, 그리고 중국 학부모가 이해할 수 있는 결과 중심 홍보다.": "成功关键在于 SolBridge 的先例、Woosong 的国际化形象、AI 融合教育、K-Industry 产业链，以及中国家长能理解的结果导向宣传。",
+      "SolBridge 성공 결과": "SolBridge 成功成果",
+      "만족 사례와 선례를 보여주면 follower 효과를 만들 수 있다.": "展示满意案例与成功先例，可以形成追随效应。",
+      "글로벌 학생 구성": "全球学生构成",
+      "“전세계 학생들이 유학오는 대학”이라는 메시지를 강화한다.": "强化“世界各国学生都来留学的大学”这一信息。",
+      "우수 교수진": "优秀教授团队",
+      "국내 분야별 교수진과 외국 교수진의 강점을 시각화한다.": "将韩国各领域教授与国际教授团队的优势可视化。",
+      "타학교 교류": "与其他大学交流",
+      "글로벌 교류와 협력 네트워크를 부각한다.": "突出全球交流与合作网络。",
+      "졸업생 스토리": "毕业生成功故事",
+      "UN, 정부, 글로벌 기업, 대회 수상 등 성공 사례를 확보한다.": "整理 UN、政府、全球企业、竞赛获奖等成功案例。",
+      "K-Food, K-Culture, AI 접목 능력과 산업 노하우를 결합한다.": "结合 K-Food、K-Culture、AI 应用能力与产业 Know-how。",
+      "대전 과학·교육 도시": "大田科学与教育城市",
+      "안전하고 혁신적인 도시 이미지를 학부모 설득에 활용한다.": "利用安全且创新的城市形象说服家长。",
+      "가성비·가심비·가실비": "性价比 · 情绪价值 · 实际成果价值",
+      "비용, 만족도, 실제 결과를 동시에 제시한다.": "同时呈现成本、满意度与实际结果。",
+      "AI 시대 글로벌 인재": "AI 时代全球人才",
+      "국경 없이 일하고 협업하는 인재 양성소로 포지셔닝한다.": "定位为培养无国界工作与协作人才的平台。",
+      "10. Parent-Visit Summer Camp": "10. 家长参观型 Summer Camp",
+      "학부모 참관형 썸머 캠프는 단순 체험 행사가 아니라 고관여 학부모를 실제 지원으로 전환시키는 전략적 장치가 될 수 있다.": "家长参观型 Summer Camp 不只是体验活动，而是将高参与度家长转化为正式申请的战略机制。",
+      "중국 학부모": "中国家长",
+      "한국 방문": "韩国访问",
+      "캠퍼스 투어": "校园参观",
+      "교수진 만남": "教授见面",
+      "기업·산업 방문": "企业与产业参访",
+      "정식 지원 전환": "转化为正式申请",
+      "Final Positioning": "最终定位",
+      "AI 시대 대체 불가 인재 양성": "培养 AI 时代不可替代人才",
+      "Independent Interactive Executive Report · Prepared for internal strategic discussion.": "独立交互式执行报告 · 用于内部战略讨论。",
+      "클릭한 채널별로 비용·효과·우선순위가 바뀝니다. 실제 예산과 전환율 데이터가 확보되면 수치형 지표로 확장할 수 있습니다.": "点击不同渠道后，成本、效果与优先级会同步切换。后续如取得真实预算与转化率，可扩展为数据型指标。"
+    };
+
+
+    Object.assign(zhMap, {
+      "4 Years": "4 Years",
+      "整合型高端课程": "整合型高端课程",
+      "AI × K": "AI × K",
+      "未来产业融合教育": "未来产业融合教育",
+      "1:1": "1:1",
+      "Academic Advisor": "Academic Advisor",
+      "4 Years": "四年制",
+      "4년 통합 성장 트랙": "四年整合成长轨道",
+      "AI × K 산업 엔진": "AI × K 产业引擎",
+      "1:1 Care": "1:1 管理",
+      "전담 Academic Advisor": "专属 Academic Advisor",
+      "1:1 Advisor": "1:1 顾问",
+      "Safety · Value · Result": "安全 · 价值 · 结果",
+      "Campus · Network": "校园 · 网络",
+      "Industry · Branding": "产业 · 品牌",
+      "4-Year Track": "四年成长轨道",
+      "통합형 성장 트랙": "整合型成长轨道",
+      "AI × K 산업 엔진": "AI × K 产业引擎",
+      "2026 전략 제안 · 2026.06.V1.0": "2026 战略提案 · 2026.06.V1.0",
+      "NexAeon · Builder by Joey · Woosong University © 2026": "NexAeon · Builder by Joey · Woosong University © 2026",
+      "Foundation Legacy": "财团历史与教育理念",
+      "재단의 역사성과 교육 철학을 기반으로, 단기 유행이 아닌 지속 가능한 글로벌 교육 모델을 제시한다.": "基于财团历史与教育哲学，提出不是短期流行，而是可持续发展的全球化教育模型。",
+      "Korea Education Power": "韩国教育力量",
+      "교육을 통해 빠르게 성장한 한국의 발전 경험을 학습 자산으로 전환해 중국 학생의 미래 전환력을 높인다.": "将韩国通过教育实现快速发展的经验转化为学习资产，提升中国学生面向未来的转型能力。",
+      "암기형 학습에서 창의형 인재로": "从应试型学习转向创造型人才",
+      "대입 중심의 암기·주입식 교육을 경험한 학생들이 대학 단계에서 창의적 발상, 토론, 프로젝트, 글로벌 협업 방식으로 빠르게 전환하도록 돕는다.": "帮助经历高考式记忆与灌输教育的学生，在大学阶段快速转向创意思维、讨论式学习、项目实践与全球协作。",
+      "우리 아이가 창의형 인재로 전환할 수 있나?": "我的孩子能转向创造型人才吗？",
+      "응시 교육 이후의 성장 전환": "应试教育之后的成长转型",
+      "중국 학부모 설득형 메시지": "面向中国家长的说服型信息",
+      "한국 유학은 새로운 트렌드": "韩国留学是新趋势",
+      "한국에서 글로벌 학생을 만나고, 서구권 유학 전 단계의 안전한 Test Bed로 활용할 수 있다.": "在韩国也能遇见全球学生，并可作为进入欧美留学前的安全 Test Bed。",
+      "주소는 한국, 무대는 세계": "地址在韩国，舞台在世界",
+      "한국에 머무르지만 학습·창업·취업의 무대는 글로벌 시장으로 확장된다.": "虽然人在韩国，但学习、创业与就业的舞台可以延伸到全球市场。",
+      "AI 시대 국경 없는 인재": "AI 时代无国界人才",
+      "어느 나라에서 일하느냐보다, AI와 협업해 가치를 만드는 능력이 중요해진다.": "未来更重要的不是在哪个国家工作，而是能否与 AI 协作并创造价值。",
+      "Fast Follower에서 Creator로": "从 Fast Follower 到 Creator",
+      "K-Culture의 확산 방식과 산업 심리를 배워 모방자가 아니라 창조자·리더로 전환한다.": "学习 K-Culture 的扩散方式与产业心理，从模仿者转向创造者与领导者。",
+      "안전한 도시와 합리적 비용": "安全城市与合理成本",
+      "치안, 생활 안정성, 학비 부담, 체류 비용을 함께 고려하는 고효율 유학 선택지다.": "综合考虑治安、生活稳定性、学费负担与生活成本，是高效率的留学选择。",
+      "성공 사례를 보고 따라오는 선택": "看见成功案例后的跟随选择",
+      "SolBridge와 졸업생 사례를 통해 “먼저 선택한 사람들의 결과”를 보여주는 전략이 필요하다.": "需要通过 SolBridge 与毕业生案例展示“先选择者已经得到的结果”。",
+      "Parent Contact Funnel": "家长接触转化漏斗",
+      "마케팅 채널은 각각 따로 움직이는 것이 아니라, 학부모의 신뢰를 단계적으로 높이는 전환 경로로 설계되어야 한다.": "营销渠道不应各自分散运作，而应设计成逐步提升家长信任的转化路径。",
+      "외국어고·국제학교 자료 발송": "外国语高中 / 国际学校资料投放",
+      "중국 주요 도시의 외국어고, 국제부, 이중언어학교에 홍보물을 직접 발송한다.": "向中国主要城市的外国语高中、国际部、双语学校直接发送宣传资料。",
+      "Online Zoom 설명회": "Online Zoom 说明会",
+      "첫 접점은 가볍게 온라인 설명회로 시작해 과정의 핵심 가치와 결과를 전달한다.": "第一接触点可从线上说明会开始，传达课程核心价值与结果。",
+      "현지 방문 세미나": "当地访问说明会",
+      "반응이 있는 지역과 학교를 중심으로 직접 방문 설명회를 개최한다.": "以有反应的地区和学校为中心，举办线下访问说明会。",
+      "1:1 Academic Advisor 상담": "1:1 Academic Advisor 咨询",
+      "학습 계획, 진로, 비용, 체류, 인턴십 가능성을 개인별로 상담한다.": "围绕学习计划、职业方向、费用、居留与实习可能性进行个别咨询。",
+      "학부모 참관 Summer Camp": "家长参观型 Summer Camp",
+      "최소 참관 인원이 충족될 경우 캠퍼스·교수진·산업체험형 프로그램을 준비한다.": "当最低参观人数达到条件后，准备校园、教授团队与产业体验型项目。",
+      "정식 지원 전환": "转化为正式申请",
+      "학생의 관심과 학부모의 신뢰가 형성된 뒤 입학 지원으로 연결한다.": "在学生兴趣与家长信任形成后，连接到正式入学申请。",
+      "핵심은 “광고 → 지원”이 아니라 “정보 제공 → 신뢰 형성 → 개인 상담 → 체험 → 지원”의 순서다. 류실장과 협의하여 비용과 효과를 고려한 우선 실행 채널을 정해야 한다.": "核心不是“广告 → 申请”，而是“信息提供 → 建立信任 → 个别咨询 → 体验 → 申请”的顺序。需要与刘室长协商，确定兼顾成本与效果的优先执行渠道。"
+    });
+
+    const channelZh = {
+      "국제학교 / 이중언어학교": "国际学校 / 双语学校",
+      "고급 유학원": "高端留学机构",
+      "학부모 세미나": "家长说明会",
+      "중간": "中等",
+      "매우 높음": "非常高",
+      "높음": "高",
+      "낮음~중간": "低~中等",
+      "중간~높음": "中等~高",
+      "1순위": "第一优先级",
+      "2순위": "第二优先级",
+      "1.5순위": "第 1.5 优先级",
+      "핵심 전환 장치": "核心转化机制",
+      "콘텐츠 확산": "内容扩散",
+      "보조 채널": "辅助渠道",
+      "전환 이벤트": "转化活动",
+      "정확한 타깃 학생과 학부모를 동시에 만날 수 있다. IB/AP/A-Level 학생 대상 설명회와 상담이 가장 직접적이다.": "可以同时接触精准目标学生与家长。面向 IB/AP/A-Level 学生的说明会与咨询最直接。",
+      "학부모가 직접 캠퍼스와 수업, 교수진, 도시 안전성을 경험하게 하므로 신뢰 형성에 강하다.": "让家长亲自体验校园、课程、教授团队与城市安全性，因此非常有利于建立信任。",
+      "이미 유학 의사가 있는 학부모에게 접근 가능하다. 단, 수수료·브랜드 통제·메시지 일관성 관리가 필요하다.": "可以接触已经有留学意向的家长。但需要管理佣金、品牌控制与信息一致性。",
+      "단순 홍보보다 학습·진로 상담 방식으로 접근하면 중국 학부모에게 신뢰도가 높다.": "相比单纯宣传，以学习与职业咨询方式切入，更容易获得中国家长信任。",
+      "검색형 플랫폼으로 장기 노출에 유리하다. 학생 후기, 캠퍼스 생활, 취업 스토리 콘텐츠가 효과적이다.": "作为搜索型平台，有利于长期曝光。学生评价、校园生活、就业故事类内容较有效。",
+      "학부모 커뮤니티와 설명회 후속 관리에 적합하다. 신뢰 관계 유지와 상담 전환에 활용한다.": "适合家长社群与说明会后的后续管理，用于维持信任关系并推动咨询转化。",
+      "학비, 안전, 취업, AI 시대 진로에 대한 불안을 한 번에 해소할 수 있는 오프라인 설득 채널이다.": "这是能够一次性回应学费、安全、就业与 AI 时代职业焦虑的线下说服渠道。"
+    };
+
+    let currentLang = 'ko';
+    const originalText = new WeakMap();
+
+    function normalizeText(s){ return s.replace(/\s+/g, ' ').trim(); }
+
+    function translateTextNode(node, lang){
+      if(!originalText.has(node)) originalText.set(node, node.nodeValue);
+      const original = originalText.get(node);
+      if(lang === 'ko'){ node.nodeValue = original; return; }
+
+      const direct = zhMap[original.trim()];
+      if(direct){
+        const prefix = original.match(/^\s*/)[0];
+        const suffix = original.match(/\s*$/)[0];
+        node.nodeValue = prefix + direct + suffix;
+        return;
+      }
+
+      let newText = original;
+      Object.keys(zhMap).sort((a,b)=>b.length-a.length).forEach(k=>{
+        if(newText.includes(k)) newText = newText.split(k).join(zhMap[k]);
+      });
+      node.nodeValue = newText;
+    }
+
+    function translatePage(lang){
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'ko';
+      document.querySelectorAll('[data-lang-btn]').forEach(btn=>{
+        btn.classList.toggle('active', btn.dataset.langBtn === lang);
+      });
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node){
+          const parent = node.parentElement;
+          if(!parent || ['SCRIPT','STYLE'].includes(parent.tagName)) return NodeFilter.FILTER_REJECT;
+          if(!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const nodes = [];
+      while(walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(n=>translateTextNode(n, lang));
+
+      const activePain = document.querySelector('.pain-card.active');
+      if(activePain){
+        const title = lang === 'zh' ? (activePain.dataset.titleZh || activePain.dataset.title) : activePain.dataset.title;
+        const desc = lang === 'zh' ? (activePain.dataset.descZh || activePain.dataset.desc) : activePain.dataset.desc;
+        solutionBox.innerHTML = '<h3>' + title + '</h3><p>' + desc + '</p>';
+      }
+
+      const activeBubble = document.querySelector('.bubble.active');
+      if(activeBubble) updateChannelDetail(activeBubble);
+    }
+
+    function tChannel(text){
+      return currentLang === 'zh' ? (channelZh[text] || text) : text;
+    }
+
+    function updateChannelDetail(b){
+      detail.innerHTML = `
+          <h3>${tChannel(b.dataset.channel)}</h3>
+          <div class="channel-summary">${tChannel(b.dataset.desc)}</div>
+          <div class="metric-grid">
+            <div class="metric"><span>${currentLang === 'zh' ? '成本' : '비용'}</span><strong>${tChannel(b.dataset.cost)}</strong></div>
+            <div class="metric"><span>${currentLang === 'zh' ? '效果' : '효과'}</span><strong>${tChannel(b.dataset.impact)}</strong></div>
+            <div class="metric"><span>${currentLang === 'zh' ? '优先级' : '우선순위'}</span><strong>${tChannel(b.dataset.priority)}</strong></div>
+          </div>
+          <div class="channel-note">${currentLang === 'zh' ? '点击不同渠道后，成本、效果与优先级会同步切换。后续如取得真实预算与转化率，可扩展为数据型指标。' : '클릭한 채널별로 비용·효과·우선순위가 바뀝니다. 실제 예산과 전환율 데이터가 확보되면 수치형 지표로 확장할 수 있습니다.'}</div>
+        `;
+    }
+
+    document.querySelectorAll('[data-lang-btn]').forEach(btn=>{
+      btn.addEventListener('click', ()=> translatePage(btn.dataset.langBtn));
+    });
+
+    bubbles.forEach(b=>{
+      b.addEventListener('click', ()=>{
+        bubbles.forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        updateChannelDetail(b);
+      });
+    });
+  </script>
+</body>
+</html>
